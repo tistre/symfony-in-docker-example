@@ -1,12 +1,9 @@
-version: '3'
-
 services:
     php:
         build:
             context: ./docker/php
         volumes:
             - ./app:/opt/app
-            - ./docker/php/zz-log.conf:/usr/local/etc/php-fpm.d/zz-log.conf
     web:
         image: nginx:latest
         depends_on:
