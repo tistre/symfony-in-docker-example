@@ -14,12 +14,10 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 # Install the PHP mbstring extension
-RUN if ! php -m | grep -qi '^mbstring$'; then \
-        apt-get update \
-        && apt-get install -y --no-install-recommends libonig-dev \
-        && docker-php-ext-install mbstring \
-        && rm -rf /var/lib/apt/lists/*; \
-    fi
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libonig-dev \
+    && docker-php-ext-install mbstring \
+    && rm -rf /var/lib/apt/lists/*
 
 #
 # Composer installation, see https://hub.docker.com/_/composer
