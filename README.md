@@ -4,7 +4,7 @@ This repository contains a minimal example of using these together:
 
 * [PHP](https://www.php.net) 8.6
 * [Composer](https://getcomposer.org)
-* [Symfony](https://symfony.com) 4 framework
+* [Symfony](https://symfony.com) 8 framework
 * [nginx](https://nginx.org) Web server
 * [Docker](https://www.docker.com)
 
