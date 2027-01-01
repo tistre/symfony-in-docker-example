@@ -40,7 +40,7 @@ You can access the application on `http://localhost:8080/`.
 Run commands like this:
 
 ```shell
-docker compose run --rm php bin/console about
+docker compose exec php bin/console about
 ```
 
 To stop the app:
