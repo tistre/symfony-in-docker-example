@@ -1,0 +1,24 @@
+{% extends '@AdminShared/admin_base.html.twig' %}
+
+{% block title %}Login{% endblock %}
+
+{% block body %}
+    <h1>Login</h1>
+
+    {% if error %}
+        <p role="alert">{{ error.messageKey|replace(error.messageData) }}</p>
+    {% endif %}
+
+    <form action="{{ path('admin_login') }}" method="post">
+        <p>
+            <label for="username">Username</label>
+            <input type="text" id="username" name="_username" value="{{ last_username }}" autocomplete="username" required autofocus>
+        </p>
+        <p>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="_password" autocomplete="current-password" required>
+        </p>
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+        <button type="submit">Log in</button>
+    </form>
+{% endblock %}

@@ -11,6 +11,7 @@
         "symfony/dotenv": "8.2.*",
         "symfony/flex": "^2",
         "symfony/framework-bundle": "8.2.*",
+        "symfony/rate-limiter": "8.2.*",
         "symfony/runtime": "8.2.*",
         "symfony/security-bundle": "8.2.*",
         "symfony/twig-bundle": "8.2.*",

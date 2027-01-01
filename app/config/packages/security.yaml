@@ -6,7 +6,13 @@ security:
 
     # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
     providers:
-        users_in_memory: { memory: null }
+        users_in_memory:
+            memory:
+                users:
+                    # Example user for local development (password: "admin"). Replace it before deploying.
+                    admin:
+                        password: '$2y$13$BqGboVTwbHW9qy/zPiJSxOyUpPlBbkk0lMnMo7DdNkVh5L6bsa2LG'
+                        roles: ['ROLE_ADMIN']
 
     firewalls:
         dev:
@@ -17,6 +23,17 @@ security:
             lazy: true
             provider: users_in_memory
             user_checker_on_refresh: true
+            form_login:
+                login_path: admin_login
+                check_path: admin_login
+                default_target_path: admin_dashboard
+                enable_csrf: true
+            # If behind a proxy or load balancer, set Symfony's trusted_proxies
+            login_throttling: ~
+            logout:
+                path: /admin/logout
+                target: admin_login
+                enable_csrf: true
 
             # Activate different ways to authenticate:
             # https://symfony.com/doc/current/security.html#the-firewall
@@ -26,5 +43,6 @@ security:
 
     # Note: Only the *first* matching rule is applied
     access_control:
-        # - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/admin/login$, roles: PUBLIC_ACCESS }
+        - { path: ^/admin, roles: ROLE_ADMIN }
         # - { path: ^/profile, roles: ROLE_USER }

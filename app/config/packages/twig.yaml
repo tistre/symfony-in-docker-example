@@ -3,6 +3,7 @@ twig:
     file_name_pattern: '*.twig'
     paths:
         'src/AdminApp/AdminDashboard/Templates': 'AdminDashboard'
+        'src/AdminApp/AdminLogin/Templates': 'AdminLogin'
         'src/AdminApp/AdminShared/Templates': 'AdminShared'
         'src/PublicApp/Homepage/Templates': 'Homepage'
         'src/PublicApp/Shared/Templates': 'Shared'
