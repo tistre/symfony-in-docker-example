@@ -5614,6 +5614,513 @@
                 },
                 "additionalProperties": false
             },
+            "twig": {
+                "$ref": "#/$defs/types/object_null_or_true",
+                "properties": {
+                    "form_themes": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/array_null_or_true",
+                                "items": {
+                                    "$ref": "#/$defs/types/scalar",
+                                    "default": "form_div_layout.html.twig"
+                                }
+                            },
+                            {
+                                "$ref": "#/$defs/types/object_null_or_true",
+                                "additionalProperties": {
+                                    "$ref": "#/$defs/types/scalar",
+                                    "default": "form_div_layout.html.twig"
+                                }
+                            }
+                        ],
+                        "default": [
+                            "form_div_layout.html.twig"
+                        ],
+                        "examples": [
+                            [
+                                "@My/form.html.twig"
+                            ]
+                        ]
+                    },
+                    "globals": {
+                        "$ref": "#/$defs/types/object_null_or_true",
+                        "additionalProperties": {
+                            "$ref": "#/$defs/types/variable"
+                        },
+                        "examples": [
+                            {
+                                "foo": "@bar",
+                                "pi": 3.14
+                            }
+                        ]
+                    },
+                    "autoescape_service": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": null
+                    },
+                    "autoescape_service_method": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": null
+                    },
+                    "cache": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": true
+                    },
+                    "charset": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "%kernel.charset%"
+                    },
+                    "debug": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": "%kernel.debug%"
+                    },
+                    "strict_variables": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": "%kernel.debug%"
+                    },
+                    "auto_reload": {
+                        "$ref": "#/$defs/types/scalar"
+                    },
+                    "optimizations": {
+                        "$ref": "#/$defs/types/integer",
+                        "minimum": -1
+                    },
+                    "default_path": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "%kernel.project_dir%/templates",
+                        "description": "The default path used to load templates."
+                    },
+                    "file_name_pattern": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/array_null_or_true",
+                                "items": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            },
+                            {
+                                "$ref": "#/$defs/types/object_null_or_true",
+                                "additionalProperties": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            },
+                            {
+                                "type": [
+                                    "string"
+                                ]
+                            }
+                        ],
+                        "description": "Pattern of file name used for cache warmer and linter.",
+                        "examples": [
+                            "*.twig"
+                        ]
+                    },
+                    "paths": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null_or_true",
+                                "additionalProperties": {
+                                    "$ref": "#/$defs/types/variable"
+                                }
+                            },
+                            {
+                                "$ref": "#/$defs/types/array_null_or_true",
+                                "items": {
+                                    "$ref": "#/$defs/types/variable"
+                                }
+                            }
+                        ]
+                    },
+                    "date": {
+                        "$ref": "#/$defs/types/object_null_or_true",
+                        "properties": {
+                            "format": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": "F j, Y H:i"
+                            },
+                            "interval_format": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": "%d days"
+                            },
+                            "timezone": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": null,
+                                "description": "The timezone used when formatting dates, when set to null, the timezone returned by date_default_timezone_get() is used."
+                            }
+                        },
+                        "additionalProperties": false,
+                        "default": {
+                            "format": "F j, Y H:i",
+                            "interval_format": "%d days",
+                            "timezone": null
+                        },
+                        "description": "The default format options used by the date filter."
+                    },
+                    "number_format": {
+                        "$ref": "#/$defs/types/object_null_or_true",
+                        "properties": {
+                            "decimals": {
+                                "$ref": "#/$defs/types/integer",
+                                "default": 0
+                            },
+                            "decimal_point": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": "."
+                            },
+                            "thousands_separator": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": ","
+                            }
+                        },
+                        "additionalProperties": false,
+                        "default": {
+                            "decimals": 0,
+                            "decimal_point": ".",
+                            "thousands_separator": ","
+                        },
+                        "description": "The default format options for the number_format filter."
+                    },
+                    "mailer": {
+                        "$ref": "#/$defs/types/object_null_or_true",
+                        "properties": {
+                            "html_to_text_converter": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": null,
+                                "description": "A service implementing the \"Symfony\\Component\\Mime\\HtmlToTextConverter\\HtmlToTextConverterInterface\"."
+                            }
+                        },
+                        "additionalProperties": false
+                    }
+                },
+                "patternProperties": {
+                    "^form_theme$": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": "form_div_layout.html.twig"
+                            },
+                            {
+                                "$ref": "#/$defs/types/array_null_or_true",
+                                "items": {
+                                    "$ref": "#/$defs/types/scalar",
+                                    "default": "form_div_layout.html.twig"
+                                },
+                                "default": [
+                                    "form_div_layout.html.twig"
+                                ],
+                                "examples": [
+                                    [
+                                        "@My/form.html.twig"
+                                    ]
+                                ]
+                            }
+                        ]
+                    },
+                    "^global$": {
+                        "$ref": "#/$defs/types/variable"
+                    },
+                    "^path$": {
+                        "$ref": "#/$defs/types/variable"
+                    }
+                },
+                "additionalProperties": false
+            },
+            "twig_extra": {
+                "$ref": "#/$defs/types/object_null_or_true",
+                "properties": {
+                    "cache": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false
+                        }
+                    },
+                    "clock": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false
+                        }
+                    },
+                    "html": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false
+                        }
+                    },
+                    "markdown": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false
+                        }
+                    },
+                    "intl": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false
+                        }
+                    },
+                    "cssinliner": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false
+                        }
+                    },
+                    "inky": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false
+                        }
+                    },
+                    "string": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false
+                        }
+                    },
+                    "commonmark": {
+                        "$ref": "#/$defs/types/object_null_or_true",
+                        "properties": {
+                            "renderer": {
+                                "$ref": "#/$defs/types/object_null_or_true",
+                                "properties": {
+                                    "block_separator": {
+                                        "$ref": "#/$defs/types/scalar"
+                                    },
+                                    "inner_separator": {
+                                        "$ref": "#/$defs/types/scalar"
+                                    },
+                                    "soft_break": {
+                                        "$ref": "#/$defs/types/scalar"
+                                    }
+                                },
+                                "additionalProperties": false,
+                                "description": "Array of options for rendering HTML."
+                            },
+                            "html_input": {
+                                "anyOf": [
+                                    {
+                                        "enum": [
+                                            "strip",
+                                            "allow",
+                                            "escape"
+                                        ]
+                                    },
+                                    {
+                                        "$ref": "#/$defs/types/param"
+                                    }
+                                ],
+                                "description": "How to handle HTML input."
+                            },
+                            "allow_unsafe_links": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": true,
+                                "description": "Remove risky link and image URLs by setting this to false."
+                            },
+                            "max_nesting_level": {
+                                "$ref": "#/$defs/types/integer",
+                                "default": 9223372036854775807,
+                                "description": "The maximum nesting level for blocks."
+                            },
+                            "max_delimiters_per_line": {
+                                "$ref": "#/$defs/types/integer",
+                                "default": 9223372036854775807,
+                                "description": "The maximum number of strong/emphasis delimiters per line."
+                            },
+                            "slug_normalizer": {
+                                "$ref": "#/$defs/types/object_null_or_true",
+                                "properties": {
+                                    "instance": {
+                                        "$ref": "#/$defs/types/variable"
+                                    },
+                                    "max_length": {
+                                        "$ref": "#/$defs/types/integer",
+                                        "default": 255
+                                    },
+                                    "unique": {
+                                        "$ref": "#/$defs/types/variable"
+                                    }
+                                },
+                                "additionalProperties": false,
+                                "description": "Array of options for configuring how URL-safe slugs are created."
+                            },
+                            "commonmark": {
+                                "$ref": "#/$defs/types/object_null_or_true",
+                                "properties": {
+                                    "enable_em": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": true
+                                    },
+                                    "enable_strong": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": true
+                                    },
+                                    "use_asterisk": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": true
+                                    },
+                                    "use_underscore": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": true
+                                    },
+                                    "unordered_list_markers": {
+                                        "anyOf": [
+                                            {
+                                                "$ref": "#/$defs/types/array_null_or_true",
+                                                "items": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                }
+                                            },
+                                            {
+                                                "$ref": "#/$defs/types/object_null_or_true",
+                                                "additionalProperties": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                }
+                                            }
+                                        ],
+                                        "default": [
+                                            "-",
+                                            "*",
+                                            "+"
+                                        ]
+                                    }
+                                },
+                                "additionalProperties": false,
+                                "description": "Array of options for configuring the CommonMark core extension."
+                            }
+                        },
+                        "additionalProperties": true
+                    }
+                },
+                "additionalProperties": false
+            },
             "type_info": {
                 "anyOf": [
                     {
@@ -5671,6 +6178,12 @@
         "security": {
             "$ref": "#/$defs/nodes/security"
         },
+        "twig": {
+            "$ref": "#/$defs/nodes/twig"
+        },
+        "twig_extra": {
+            "$ref": "#/$defs/nodes/twig_extra"
+        },
         "type_info": {
             "$ref": "#/$defs/nodes/type_info"
         }
@@ -5696,6 +6209,12 @@
                 },
                 "security": {
                     "$ref": "#/$defs/nodes/security"
+                },
+                "twig": {
+                    "$ref": "#/$defs/nodes/twig"
+                },
+                "twig_extra": {
+                    "$ref": "#/$defs/nodes/twig_extra"
                 },
                 "type_info": {
                     "$ref": "#/$defs/nodes/type_info"
