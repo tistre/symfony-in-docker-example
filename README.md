@@ -28,14 +28,17 @@ I set up the Symfony application like this (you don’t need to do this if you w
 ```shell
 docker compose run --rm php symfony new app --version="8.2.*" --no-git
 ```
- 
-You can now start the app: 
+
+Then I added two example pages, the homepage "/" and an admin dashboard "/admin", and configured Symfony Security so
+that only admin users can access the dashboard. 
+
+You can simply start the app: 
 
 ```shell
 docker compose up -d
 ```
 
-You can access the application on `http://localhost:8080/`.
+… and then access the application on `http://localhost:8080/`.
 
 Run commands like this:
 
@@ -49,4 +52,4 @@ To stop the app:
 docker compose down
 ```
 
-As the next step, you will likely want to [create your first page in Symfony](https://symfony.com/doc/current/page_creation.html)!
+For next steps, check out the documentation for [creating your first page in Symfony](https://symfony.com/doc/current/page_creation.html)!
