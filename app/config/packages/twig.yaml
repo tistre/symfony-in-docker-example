@@ -1,6 +1,9 @@
 # yaml-language-server: $schema=../schema.json
 twig:
     file_name_pattern: '*.twig'
+    paths:
+        'src/PublicApp/Homepage/Templates': 'Homepage'
+        'src/PublicApp/Shared/Templates': 'Shared'
 
 when@test:
     twig:
